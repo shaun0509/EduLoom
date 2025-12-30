@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up with MFA - Eduloom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #f5f7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .auth-box {
+            background: white;
+            width: 400px;
+            max-width: 95%;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .auth-box h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .step-indicator {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .auth-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        .auth-box button {
+            width: 100%;
+            padding: 12px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .auth-box button:hover {
+            background: #4338ca;
+        }
+        .auth-box button:disabled {
+            background: #c7c7c7;
+            cursor: not-allowed;
+        }
+        .auth-box a {
+            display: block;
+            margin-top: 15px;
+            color: #4f46e5;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        .auth-box a:hover {
+            text-decoration: underline;
+        }
+
+        /* MFA Manual Entry */
+        .mfa-container {
+            margin-top: 20px;
+        }
+        .instructions {
+            background: #f8fafc;
+            border-left: 4px solid #4f46e5;
+            padding: 14px 16px;
+            text-align: left;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        .instructions ol {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+        .secret-key {
+            font-family: 'Courier New', monospace;
+            background: #eef2ff;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 1.1em;
+            letter-spacing: 3px;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #1e293b;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-box">
+        <h2 id="form-title"><i class="fas fa-user-plus"></i> Create Account</h2>
+        <p class="step-indicator" id="step-text">Step 1 of 2: Account Details</p>
+
+        <form id="signup-form">
+            <input type="text" id="fullname" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="password" id="password" placeholder="Create Password" required>
+            <button type="submit" id="signup-btn">Next: Setup Security</button>
+        </form>
+
+        <div id="mfa-section" class="hidden">
+            <p><i class="fas fa-info-circle"></i> Set up Two-Factor Authentication</p>
+            
+            <div class="instructions">
+                <ol>
+                    <li>Open your authenticator app (e.g., Google Authenticator, Microsoft Authenticator, Authy)</li>
+                    <li>Tap <strong>➕</strong> or <em>Add account</em></li>
+                    <li>Select <strong>Enter a setup key</strong> (or <em>Manual entry</em>)</li>
+                    <li>Enter the details below:</li>
+                </ol>
+            </div>
+
+            <p><strong>Account:</strong> <span id="account-email">—</span><br>
+               <strong>Issuer:</strong> Eduloom</p>
+
+            <p><strong>Secret Key:</strong></p>
+            <div class="secret-key" id="secret-text">LOADING...</div>
+
+            <p>Enter the 6-digit code shown in your app:</p>
+            <input type="text" id="mfa-token" placeholder="123456" maxlength="6" inputmode="numeric" pattern="\d{6}" required>
+
+            <button id="verify-btn" type="button">Verify & Complete Signup</button>
+        </div>
+
+        <div id="footer-links">
+            <a href="login.html">Already have an account? Login</a>
+            <a href="homePage.html">← Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        const signupForm = document.getElementById('signup-form');
+        const mfaSection = document.getElementById('mfa-section');
+        const formTitle = document.getElementById('form-title');
+        const stepText = document.getElementById('step-text');
+        const verifyBtn = document.getElementById('verify-btn');
+        const footerLinks = document.getElementById('footer-links');
+        const accountEmailSpan = document.getElementById('account-email');
+
+        let tempUserData = {};
+
+        signupForm.addEventListener("submit", async function(e){
+            e.preventDefault();
+            const fullname = document.getElementById("fullname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            if (!fullname || !email || !password) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            try {
+                const mockResponse = await mockBackendSignupInit(email);
+                if (mockResponse.success) {
+                    tempUserData = { email, secret: mockResponse.secret };
+                    showMfaStep(mockResponse.secret, email);
+                } else {
+                    alert(mockResponse.message || "Failed to initialize MFA.");
+                }
+            } catch (err) {
+                console.error(err);
+                alert("An error occurred. Please try again.");
+            }
+        });
+
+        verifyBtn.addEventListener("click", async function() {
+            const token = document.getElementById("mfa-token").value.trim();
+            if (!/^\d{6}$/.test(token)) {
+                alert("Please enter a valid 6-digit code.");
+                return;
+            }
+
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = "Verifying...";
+
+            try {
+                const result = await mockBackendVerify(token);
+                if (result.success) {
+                    alert("✅ Account created and MFA secured successfully!");
+                    window.location.href = 'termsNcon.html';
+                } else {
+                    alert("❌ Invalid or expired code. Please try again.");
+                }
+            } catch (err) {
+                alert("Verification failed. Check your connection.");
+            } finally {
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = "Verify & Complete Signup";
+            }
+        });
+
+        function showMfaStep(secret, email) {
+            signupForm.classList.add("hidden");
+            footerLinks.classList.add("hidden");
+            mfaSection.classList.remove("hidden");
+
+            formTitle.innerHTML = '<i class="fas fa-shield-alt"></i> Secure Your Account';
+            stepText.innerText = "Step 2 of 2: Two-Factor Authentication";
+            accountEmailSpan.textContent = email;
+
+            // Format secret key: A3VXK5YQ7M9RF2ZP → A3VX K5YQ 7M9R F2ZP
+            const formattedSecret = secret.match(/.{1,4}/g)?.join(' ') || secret;
+            document.getElementById("secret-text").innerText = formattedSecret;
+        }
+
+        // Mock backend – replace in real app
+        async function mockBackendSignupInit(email) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    // Realistic base32 secret (no I, L, O, U to avoid confusion)
+                    const fakeSecret = "A3VXK5YQ7M9RF2ZP";
+                    resolve({ success: true, secret: fakeSecret });
+                }, 800);
+            });
+        }
+
+        async function mockBackendVerify(token) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    // Simulate ~90% success for demo (real: server validates TOTP)
+                    const isValid = Math.random() > 0.1 && /^\d{6}$/.test(token);
+                    resolve({ success: isValid });
+                }, 600);
+            });
+        }
+    </script>
+</body>
+</html>

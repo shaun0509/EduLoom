@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduloom High School Courses</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Eduloom</h1>
+            </div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#courses">Courses</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Learn Anything, For Free</h2>
+                <p>Access quality educational resources for Grades 10-12. No registration required!</p>
+                <a href="#courses" class="btn">Browse Courses</a>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-book-open"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Free Courses</p>
+            </div>
+            <div class="stat-item">
+                <h3>10+</h3>
+                <p>Subjects</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Access</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Free Forever</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for courses, subjects, or topics...">
+                <button onclick="searchCourses()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="math">Mathematics</button>
+                <button class="filter-btn" data-filter="science">Science</button>
+                <button class="filter-btn" data-filter="humanities">Humanities</button>
+                <button class="filter-btn" data-filter="languages">Languages</button>
+                <button class="filter-btn" data-filter="grade10">Grade 10</button>
+                <button class="filter-btn" data-filter="grade11">Grade 11</button>
+                <button class="filter-btn" data-filter="grade12">Grade 12</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <h2 class="section-title">Available Courses</h2>
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Courses will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Details Modal -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalContent">
+                <!-- Course details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+
+
+     <!-- About / Features -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our Platform?</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-lock-open"></i>
+                    <h3>Premium Subscription</h3>
+                    <p>No ads, exclusive material, and full downloads.</p>
+                    <a href="#pricing" class="btn" style="margin-top: 10px; font-size: 0.9rem; padding: 6px 12px;">View Plans</a>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile Friendly</h3>
+                    <p>Access courses on any device - phone, tablet, or computer.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-download"></i>
+                    <h3>Downloadable</h3>
+                    <p>Download course materials for offline studying.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h3>Self-Paced</h3>
+                    <p>Learn at your own speed, anytime you want.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing fade-in-section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Go Premium</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Monthly Plan</h3>
+                    <div class="price">R50 – R100<span>/month</span></div>
+                    <ul>
+                        <li>✅ Ad-free experience</li>
+                        <li>✅ Exclusive study notes</li>
+                        <li>✅ Practice quizzes & tests</li>
+                        <li>✅ Downloadable PDFs</li>
+                        <li>✅ Priority support</li>
+                    </ul>
+                    <a href="#subscribe" class="pricing-btn">Subscribe Monthly</a>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">BEST VALUE</div>
+                    <h3>Annual Plan</h3>
+                    <div class="price">R200 – R600<span>/year</span></div>
+                    <ul>
+                        <li>✅ Everything in Monthly</li>
+                        <li>✅ Save up to 50%</li>
+                        <li>✅ Full year access</li>
+                        <li>✅ Bonus revision packs</li>
+                        <li>✅ Early access to new courses</li>
+                    </ul>
+                    <a href="#subscribe" class="pricing-btn">Subscribe Annually</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAYMENT SECTION -->
+    <section class="payment-section" id="subscribe">
+        <div class="container">
+            <h2 class="section-title">Subscribe Now</h2>
+           
+
+            <div class="payment-container">
+                <div class="plan-selection">
+                    <h3>Select Your Plan</h3>
+                    <div class="plan-options">
+                        <label class="plan-option">
+                            <input type="radio" name="plan" value="monthly" checked>
+                            <div class="plan-info">
+                                <h4>Monthly Plan</h4>
+                                <p>R50 – R100 / month</p>
+                                <small>Cancel anytime</small>
+                            </div>
+                        </label>
+                        <label class="plan-option">
+                            <input type="radio" name="plan" value="annual">
+                            <div class="plan-info">
+                                <h4>Annual Plan</h4>
+                                <p>R200 – R600 / year</p>
+                                <small>Save up to 50%</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="payment-form">
+                    <h3>Payment Details</h3>
+                    <form id="paymentForm">
+                        <div class="form-group">
+                            <label for="cardholder">Cardholder Name</label>
+                            <input type="text" id="cardholder" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry">Expiry Date</label>
+                                <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="pay-btn">
+                            <i class="fas fa-lock"></i> Secure Payment
+                        </button>
+                    </form>
+                    <p class="secure-note">
+                        <i class="fas fa-shield-alt"></i> Your payment is secured with 256-bit encryption.
+                    </p>
+                </div>
+            </div>
+
+            <div id="paymentSuccess" class="success-message">
+                <i class="fas fa-check-circle"></i>
+                <h3>Payment Successful!</h3>
+                <p>You now have access to all premium features. Redirecting to your dashboard...</p>
+            </div>
+        </div>
+    </section>
+
+<div class="feedback-container">
+    <h2>We Value Your Feedback</h2>
+    <p>Your feedback helps us improve our platform.</p>
+
+    <form class="feedback-form" onsubmit="return submitFeedback(event)">
+        <div class="input-group">
+            <label>Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Rate Our Platform</label>
+            <select id="rating" required>
+                <option value="">Choose rating</option>
+                <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                <option value="4">⭐⭐⭐⭐ - Very Good</option>
+                <option value="3">⭐⭐⭐ - Good</option>
+                <option value="2">⭐⭐ - Fair</option>
+                <option value="1">⭐ - Poor</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Your Feedback</label>
+            <textarea id="message" rows="4" placeholder="Write your message..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Feedback</button>
+    </form>
+
+    <p id="success-message" class="success"></p>
+</div>
+
+<script>
+    function submitFeedback(e) {
+        e.preventDefault();
+        document.getElementById("success-message").innerText =
+            "Thank you! Your feedback has been submitted ✔️";
+
+        // clear form
+        document.querySelector(".feedback-form").reset();
+
+        return false;
+    }
+</script>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Eduloom</h3>
+                    <p>Empowering students with free education resources since 2024.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#courses">Courses</a>
+                    <a href="#about">About</a>
+                    <a href="homePage.html">Logout</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Subjects</h3>
+                    <a href="#" onclick="filterBySubject('math')">Mathematics</a>
+                    <a href="#" onclick="filterBySubject('science')">Science</a>
+                    <a href="#" onclick="filterBySubject('languages')">Languages</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> contact@eduloom.org</p>
+                    <div class="social">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Eduloom. All resources are open educational resources.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

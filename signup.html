@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Eduloom</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #f5f7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .auth-box {
+            background: white;
+            width: 400px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .auth-box h2 {
+            margin-bottom: 20px;
+        }
+        .auth-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        .auth-box button {
+            width: 100%;
+            padding: 12px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        .auth-box a {
+            display: block;
+            margin-top: 15px;
+            color: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-box">
+        <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email Address">
+        <input type="password" placeholder="Create Password">
+
+        <button>
+            <a href="termsNcon.html">Sign up</a>
+        </button>
+
+        <a href="login.html">Already have an account? Login</a>
+        <a href="homePage.html">← Back to Home</a>
+    </div>
+
+    <script>
+document.querySelector("button").addEventListener("click", async function(e){
+    e.preventDefault();
+
+    const fullname = document.querySelectorAll("input")[0].value;
+    const email = document.querySelectorAll("input")[1].value;
+    const password = document.querySelectorAll("input")[2].value;
+
+    const response = await fetch('/signup', {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ fullname, email, password })
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+        alert("Signup successful!");
+        window.location.href = "login.html";
+    } else {
+        alert(result.message);
+    }
+});
+</script>
+
+
+</body>
+</html>

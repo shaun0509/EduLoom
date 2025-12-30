@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textbook Portal - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #3a7bd5, #00d2ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 500px;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .login-box {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px 35px;
+            margin-bottom: 25px;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo i {
+            font-size: 3.5rem;
+            color: #3a7bd5;
+            margin-bottom: 15px;
+        }
+        
+        .logo h1 {
+            color: #1a2a6c;
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        
+        .logo p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: flex;
+            align-items: center;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        
+        .form-group label i {
+            margin-right: 10px;
+            color: #3a7bd5;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+        
+        .input-with-icon input:focus {
+            border-color: #3a7bd5;
+            box-shadow: 0 0 0 3px rgba(58, 123, 213, 0.2);
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .input-with-icon input:focus + i {
+            color: #3a7bd5;
+        }
+        
+        .hint {
+            display: block;
+            margin-top: 8px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            background-color: white;
+            color: #333;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        select:focus {
+            border-color: #3a7bd5;
+            box-shadow: 0 0 0 3px rgba(58, 123, 213, 0.2);
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, #1a2a6c, #3a7bd5);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .btn-login i {
+            margin-right: 10px;
+        }
+        
+        .btn-login:hover {
+            background: linear-gradient(to right, #3a7bd5, #1a2a6c);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-login:active {
+            transform: translateY(0);
+        }
+        
+        .btn-login:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .login-info {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 25px;
+            border-left: 5px solid #3a7bd5;
+        }
+        
+        .login-info p {
+            margin-bottom: 10px;
+            color: #555;
+            display: flex;
+            align-items: flex-start;
+            font-size: 0.95rem;
+        }
+        
+        .login-info p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .login-info i {
+            margin-right: 10px;
+            color: #3a7bd5;
+            margin-top: 2px;
+        }
+        
+        .admin-link {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .admin-link a {
+            color: #3a7bd5;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+        
+        .admin-link a:hover {
+            color: #1a2a6c;
+            text-decoration: underline;
+        }
+        
+        .admin-link i {
+            margin-right: 8px;
+        }
+        
+        .login-footer {
+            text-align: center;
+            color: white;
+        }
+        
+        .login-footer p {
+            margin-bottom: 8px;
+        }
+        
+        .stats {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        .stats span {
+            font-weight: bold;
+            color: #ffd166;
+        }
+        
+        /* Validation styles */
+        .validation-message {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: none;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .validation-message i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+            display: flex;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+            display: flex;
+        }
+        
+        .id-counter {
+            text-align: right;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .id-counter.valid {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .id-counter.invalid {
+            color: #dc3545;
+        }
+        
+        /* Modal for successful login */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.4s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-icon {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .modal h2 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+        }
+        
+        .modal p {
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .modal-btn {
+            padding: 14px 30px;
+            background: linear-gradient(to right, #1a2a6c, #3a7bd5);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .login-box {
+                padding: 30px 25px;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .logo p {
+                font-size: 1rem;
+            }
+            
+            .input-with-icon input, select {
+                padding: 14px 14px 14px 45px;
+                font-size: 1rem;
+            }
+            
+            .btn-login {
+                padding: 15px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <!-- Logo -->
+            <div class="logo">
+                <i class="fas fa-book-reader"></i>
+                <h1>Eduloom</h1>
+                <p>Admin</p>
+            </div>
+
+            <!-- Validation Messages -->
+            <div id="errorMessage" class="validation-message error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorText">ID must be exactly 13 digits (numbers only)</span>
+            </div>
+            
+            <div id="successMessage" class="validation-message success">
+                <i class="fas fa-check-circle"></i>
+                <span>Valid admin ID format. You may proceed to login.</span>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="studentId">
+                        <i class="fas fa-id-card"></i> Enter Your 10-Digit admin ID
+                    </label>
+                    <div class="input-with-icon">
+                        <input 
+                            type="text" 
+                            id="studentId" 
+                            placeholder="e.g., 0013535695582"
+                            maxlength="13"
+                            required>
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div id="idCounter" class="id-counter">0/10 digits</div>
+                    <small class="hint">Must be exactly 10 digits (numbers only)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="grade">
+                        <i class="fas fa-graduation-cap"></i> Select Admin Category
+                    </label>
+                    <select id="grade" required>
+                        <option value="">Choose Admin Level</option>
+                        <option value="10">Admin user</option>
+                        <option value="11">Moderator</option>
+                        <option value="12">Editor</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginButton" disabled>
+                    <a href="index.html">Enter Portal</a> 
+                </button>
+
+                <div class="login-info">
+                    <p><i class="fas fa-info-circle"></i> Your Admin ID is already registered to access</p>
+                    <p><i class="fas fa-shield-alt"></i> Unauthorized users prohibited!</p>
+                </div>
+            </form>
+
+          
+        </div>
+
+        <!-- Footer -->
+        <div class="login-footer">
+            <p>© 2025 Eduloom | Free Educational Resources</p>
+            <p class="stats">
+                <span id="totalUsers">1,847</span> Registered Users | 
+                <span id="totalBooks">156</span> Textbooks | 
+                <span id="totalNotes">892</span> Notes
+            </p>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle modal-icon"></i>
+            <h2>Access Granted!</h2>
+            <p>Welcome to the Eduloom. You have successfully logged in with your 13-digit ID.</p>
+            <p>You now have access to all textbooks, notes, and educational resources for your selected grade.</p>
+            <button class="modal-btn" id="continueButton">Continue to Portal</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const loginForm = document.getElementById('loginForm');
+        const studentIdInput = document.getElementById('studentId');
+        const gradeSelect = document.getElementById('grade');
+        const loginButton = document.getElementById('loginButton');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const errorText = document.getElementById('errorText');
+        const idCounter = document.getElementById('idCounter');
+        const successModal = document.getElementById('successModal');
+        const continueButton = document.getElementById('continueButton');
+        
+        // Statistics
+        const totalUsers = document.getElementById('totalUsers');
+        const totalBooks = document.getElementById('totalBooks');
+        const totalNotes = document.getElementById('totalNotes');
+        
+        // Validate the ID on input
+        studentIdInput.addEventListener('input', function() {
+            const idValue = this.value;
+            const idLength = idValue.length;
+            
+            // Update counter
+            idCounter.textContent = `${idLength}/13 digits`;
+            
+            // Validate ID
+            const isValid = /^\d{13}$/.test(idValue);
+            
+            // Update counter style
+            if (idLength === 13 && isValid) {
+                idCounter.className = 'id-counter valid';
+                
+            } else if (idLength > 0) {
+                idCounter.className = 'id-counter invalid';
+            } else {
+                idCounter.className = 'id-counter';
+            }
+            
+            // Show/hide validation messages
+            if (idLength === 0) {
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'none';
+                loginButton.disabled = true;
+            } else if (isValid) {
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'flex';
+                loginButton.disabled = false;
+            } else {
+                errorMessage.style.display = 'flex';
+                successMessage.style.display = 'none';
+                loginButton.disabled = true;
+                
+                // Set appropriate error message
+                if (idLength < 13) {
+                    errorText.textContent = `ID too short: ${idLength}/13 digits`;
+                } else if (idLength > 13) {
+                    errorText.textContent = `ID too long: ${idLength}/13 digits`;
+                } else if (!/^\d+$/.test(idValue)) {
+                    errorText.textContent = 'ID must contain numbers only';
+                }
+            }
+            
+            // Auto-format: allow only numbers
+            this.value = this.value.replace(/\D/g, '');
+        });
+        
+        // Form submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const idValue = studentIdInput.value;
+            const gradeValue = gradeSelect.value;
+            
+            // Validate ID one more time
+            if (!/^\d{13}$/.test(idValue)) {
+                errorText.textContent = 'ID must be exactly 13 digits (numbers only)';
+                errorMessage.style.display = 'flex';
+                studentIdInput.focus();
+                return;
+            }
+            
+            // Validate grade selection
+            if (!gradeValue) {
+                errorText.textContent = 'Please select a grade';
+                errorMessage.style.display = 'flex';
+                gradeSelect.focus();
+                return;
+            }
+            
+            // Save to localStorage for future access
+            localStorage.setItem('studentId', idValue);
+            localStorage.setItem('grade', gradeValue);
+            localStorage.setItem('lastLogin', new Date().toISOString());
+            
+            window.location.href = 'portal.html';
+
+            // Show success modal
+            successModal.style.display = 'flex';
+        });
+        
+        // Continue button in modal
+        continueButton.addEventListener('click', function() {
+            // In a real application, this would redirect to the main portal page
+            // For this demo, we'll just show an alert and reset the form
+            alert(`Redirecting to Grade ${gradeSelect.value} Textbook Portal...\nStudent ID: ${studentIdInput.value}`);
+            
+            // Reset form
+            loginForm.reset();
+            successModal.style.display = 'none';
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            idCounter.textContent = '0/13 digits';
+            idCounter.className = 'id-counter';
+            loginButton.disabled = true;
+            
+            // Update statistics (simulating new user registration)
+            const currentUsers = parseInt(totalUsers.textContent.replace(',', ''));
+            totalUsers.textContent = (currentUsers + 1).toLocaleString();
+        });
+        
+        // Check for previously saved ID on page load
+        window.addEventListener('load', function() {
+            const savedId = localStorage.getItem('studentId');
+            const savedGrade = localStorage.getItem('grade');
+            
+            if (savedId) {
+                studentIdInput.value = savedId;
+                // Trigger the input event to run validation
+                const event = new Event('input');
+                studentIdInput.dispatchEvent(event);
+            }
+            
+            if (savedGrade) {
+                gradeSelect.value = savedGrade;
+            }
+        });
+        
+        // Close modal when clicking outside of it
+        window.addEventListener('click', function(e) {
+            if (e.target === successModal) {
+                successModal.style.display = 'none';
+            }
+        });
+        
+    </script>
+</body>
+</html>

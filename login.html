@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Eduloom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #f5f7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .auth-box {
+            background: white;
+            width: 400px;
+            max-width: 95%;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .auth-box h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .step-indicator {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .auth-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        .auth-box button {
+            width: 100%;
+            padding: 12px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .auth-box button:hover:not(:disabled) {
+            background: #4338ca;
+        }
+        .auth-box button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        .auth-box a {
+            display: block;
+            margin-top: 15px;
+            color: #4f46e5;
+            text-decoration: none;
+            font-size: 0.95em;
+        }
+        .auth-box a:hover {
+            text-decoration: underline;
+        }
+
+        /* MFA Section */
+        .mfa-section {
+            margin-top: 20px;
+        }
+        .instructions {
+            background: #f8fafc;
+            border-left: 4px solid #4f46e5;
+            padding: 14px;
+            text-align: left;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        .secret-key {
+            font-family: 'Courier New', monospace;
+            background: #eef2ff;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 1.1em;
+            letter-spacing: 2px;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #1e293b;
+            border: 1px dashed #cbd5e1;
+        }
+        .hidden {
+            display: none;
+        }
+        .error {
+            color: #e53e3e;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-box">
+        <!-- STEP 1: Credentials -->
+        <div id="login-section">
+            <h2><i class="fas fa-user-circle"></i> Login</h2>
+            <p class="step-indicator">Step 1 of 2: Account Credentials</p>
+
+            <input type="email" id="email" placeholder="Email Address" required autocomplete="email">
+            <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+
+            <button id="loginBtn">Next: Verify with Authenticator</button>
+
+            <a href="signup.html">Don't have an account? Sign up</a>
+            <a href="homePage.html">← Back to Home</a>
+        </div>
+
+        <!-- STEP 2: Authenticator MFA -->
+        <div id="mfa-section" class="hidden">
+            <h2><i class="fas fa-shield-alt"></i> Authenticator Verification</h2>
+            <p class="step-indicator">Step 2 of 2: Enter 6-Digit Code</p>
+
+            <div class="instructions">
+                <p>🔐 Open your authenticator app (e.g., Google Authenticator, Authy, Microsoft Authenticator).</p>
+                <p><strong>Account:</strong> <span id="mfa-email">—</span><br>
+                   <strong>Issuer:</strong> Eduloom</p>
+                <p><strong>Secret Key (for manual setup):</strong></p>
+                <div class="secret-key">EDULOOM TESTKEY 123</div>
+                <p>Enter the 6-digit code currently shown in your app.</p>
+            </div>
+
+            <input type="text" id="mfa-code" placeholder="123456" maxlength="6" inputmode="numeric">
+            <div id="mfa-error" class="error hidden">Invalid code. Please try again.</div>
+
+            <button id="verifyBtn">Verify & Log In</button>
+            <button id="backBtn" type="button" style="background:#cbd5e1;color:#4b5563;margin-top:6px;">
+                ← Back to Login
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginSection = document.getElementById('login-section');
+        const mfaSection = document.getElementById('mfa-section');
+        const mfaEmail = document.getElementById('mfa-email');
+        const mfaCodeInput = document.getElementById('mfa-code');
+        const mfaError = document.getElementById('mfa-error');
+        const loginBtn = document.getElementById('loginBtn');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        let userEmail = '';
+
+        // Step 1: Submit credentials → show MFA
+        loginBtn.addEventListener("click", function(e) {
+            e.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            if (!email || !password) {
+                alert("Please enter both email and password.");
+                return;
+            }
+
+            // Simulate successful credential check
+            userEmail = email;
+            mfaEmail.textContent = email;
+
+            // Transition to MFA
+            loginSection.classList.add('hidden');
+            mfaSection.classList.remove('hidden');
+            mfaCodeInput.focus();
+        });
+
+        // Step 2: Verify MFA code (any 6-digit number accepted in demo)
+        verifyBtn.addEventListener("click", function() {
+            const input = mfaCodeInput.value.trim();
+
+            // Basic validation: must be 6 digits
+            if (/^\d{6}$/.test(input)) {
+                mfaError.classList.add('hidden');
+                verifyBtn.disabled = true;
+                verifyBtn.innerHTML = '<i class="fas fa-check"></i> Verifying...';
+
+                setTimeout(() => {
+                    alert(`✅ Login successful!\nWelcome back, ${userEmail}`);
+                    window.location.href = "index.html";
+                }, 600);
+            } else {
+                mfaError.textContent = "❌ Please enter a valid 6-digit code.";
+                mfaError.classList.remove('hidden');
+                mfaCodeInput.select();
+            }
+        });
+
+        // Support Enter key
+        mfaCodeInput.addEventListener('keypress', e => {
+            if (e.key === 'Enter') verifyBtn.click();
+        });
+
+        // Back to login
+        backBtn.addEventListener('click', () => {
+            mfaSection.classList.add('hidden');
+            loginSection.classList.remove('hidden');
+            mfaCodeInput.value = '';
+            mfaError.classList.add('hidden');
+        });
+    </script>
+
+</body>
+</html>
